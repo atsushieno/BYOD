@@ -14,7 +14,7 @@ JUCE_END_IGNORE_WARNINGS_GCC_LIKE
 
 namespace preset_discovery
 {
-static constexpr clap_plugin_id plugin_id {
+static constexpr clap_universal_plugin_id plugin_id {
     .abi = "clap",
     .id = BYOD_CLAP_ID,
 };
@@ -154,8 +154,8 @@ struct UserPresetsProvider
             if (preset.getCategory().isNotEmpty())
                 metadata_receiver->add_feature (metadata_receiver, preset.getCategory().toRawUTF8());
             metadata_receiver->set_timestamps (metadata_receiver,
-                                               (clap_timestamp_t) userPresetFile.getCreationTime().toMilliseconds() / 1000,
-                                               (clap_timestamp_t) userPresetFile.getLastModificationTime().toMilliseconds() / 1000);
+                                               (clap_timestamp) userPresetFile.getCreationTime().toMilliseconds() / 1000,
+                                               (clap_timestamp) userPresetFile.getLastModificationTime().toMilliseconds() / 1000);
         }
 
         return true;

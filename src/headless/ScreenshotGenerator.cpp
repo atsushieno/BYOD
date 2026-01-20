@@ -1,5 +1,6 @@
 #include "ScreenshotGenerator.h"
 #include "../BYOD.h"
+#include "juce_audio_plugin_client/detail/juce_CreatePluginFilter.h" // it is not part of headless API in 8.0.12
 
 ScreenshotGenerator::ScreenshotGenerator()
 {
